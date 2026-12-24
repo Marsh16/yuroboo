@@ -101,7 +101,7 @@ export default async function RootLayout({
       <Flex
         style={{
           background:
-            "radial-gradient(circle,rgb(248, 149, 83) 0%, #F1E3B9 30%)",
+            "radial-gradient(circle,rgb(246, 178, 133) 0%, #F5EBD0 30%)",
         }}
         as="html"
         lang={locale}

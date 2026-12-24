@@ -11,7 +11,7 @@
     padding: 10px 20px;
     border: none;
     border-radius: 12px; /* increased roundness */
-    background-color: #B27F5A;
+    background-color: #A57F66;
     color: #ffffff;
     cursor: pointer;
     transition: background-color 0.3s, transform 0.3s;
@@ -19,12 +19,12 @@
 }
 
 .filterButton:hover {
-    background-color: #a76b46;
+    background-color: #997059;
     transform: translateY(-2px);
 }
 
 .filterButton.active {
-    background-color: #896044;
+    background-color: #80624D;
     font-weight: bold;
     transform: scale(1.05);
 }
@@ -36,7 +36,7 @@
     padding: 10px;
     border: none;
     border-radius: 12px; /* increased roundness for the select */
-    background-color: #B27F5A;
+    background-color: #A57F66;
     color: #ffffff;
     cursor: pointer;
     transition: background-color 0.3s;

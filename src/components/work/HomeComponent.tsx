@@ -66,10 +66,10 @@ export default function HomeComponent({ home, person }: HomeProps) {
                     textAlign: "center",
                     flexDirection: "column",
                     alignItems: "center",
-                    background: `linear-gradient(30deg,  #F4D69C 50%, #C85B36 100%)`,
+                    background: `linear-gradient(30deg,  #F5E0B8 50%, #D48A6E 100%)`,
                   }
                 : {
-                    background: `linear-gradient(30deg,  #F4D69C 50%, #C85B36 100%)`,
+                    background: `linear-gradient(30deg,  #F5E0B8 50%, #D48A6E 100%)`,
                   }
             }
           >
@@ -88,7 +88,7 @@ export default function HomeComponent({ home, person }: HomeProps) {
                     gap="20"
                     style={{
                       borderRadius: "100%",
-                      background: "#8E6648",
+                      background: "#8A6A52",
                       margin: "auto",
                       color: "white",
                     }}
