@@ -1,99 +1,34 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { GridIcon, HomeIcon } from "./Icons";
 
-import { Flex, Logo, ToggleButton } from "@/once-ui/components";
-import styles from "@/components/Header.module.scss";
+const links = [
+  { href: "/", label: "Home", Icon: HomeIcon },
+  { href: "/work", label: "Catalog", Icon: GridIcon },
+];
 
-import { routes, display } from "@/app/resources";
-
-import { usePathname, useRouter } from "@/i18n/routing";
-import { renderContent } from "@/app/resources";
-import { useTranslations } from "next-intl";
-
-export const Header = () => {
-  const router = useRouter();
-  const pathname = usePathname() ?? "";
-  const params = useParams();
-  const t = useTranslations();
-  const { home, work } = renderContent(t);
+export function Header() {
+  const pathname = usePathname();
 
   return (
     <>
-      <Flex
-        className={styles.mask}
-        position="fixed"
-        zIndex={9}
-        fillWidth
-        minHeight="80"
-        justifyContent="center"
-      ></Flex>
-      <Flex
-        style={{ height: "fit-content" }}
-        className={styles.position}
-        as="header"
-        zIndex={9}
-        fillWidth
-        padding="8"
-        justifyContent="center"
-      >
-        <Flex
-          paddingLeft="12"
-          fillWidth
-          alignItems="center"
-          textVariant="body-default-s"
-        >
-          {display.location && (
-            <Flex hide="s">
-              <Logo size="xl" wordmarkSrc="/images/logo.png" href="/" />
-            </Flex>
-          )}
-        </Flex>
-        <Flex fillWidth justifyContent="center">
-          <Flex
-            background="surface"
-            border="neutral-medium"
-            radius="m-4"
-            shadow="l"
-            padding="4"
-            justifyContent="center"
-          >
-            <Flex gap="4" textVariant="body-default-s">
-              {routes["/"] && (
-                <ToggleButton
-                  prefixIcon="home"
-                  href={`/${params?.locale}`}
-                  selected={pathname === "/"}
-                >
-                  <Flex paddingX="2" hide="s">
-                    {home.label}
-                  </Flex>
-                </ToggleButton>
-              )}
-              {routes["/work"] && (
-                <ToggleButton
-                  prefixIcon="grid"
-                  href={`/${params?.locale}/work`}
-                  selected={pathname.startsWith("/work")}
-                >
-                  <Flex paddingX="2" hide="s">
-                    {work.label}
-                  </Flex>
-                </ToggleButton>
-              )}
-            </Flex>
-          </Flex>
-        </Flex>
-        <Flex fillWidth justifyContent="flex-end" alignItems="center">
-          <Flex
-            paddingRight="12"
-            justifyContent="flex-end"
-            alignItems="center"
-            textVariant="body-default-s"
-            gap="20"
-          ></Flex>
-        </Flex>
-      </Flex>
+      <div className="header-fade" />
+      <header className="header">
+        <Link href="/" className="logo" aria-label="Yuroboo home">
+          <Image src="/images/logo.png" width={61} height={48} alt="" priority />
+        </Link>
+        <nav className="nav">
+          {links.map(({ href, label, Icon }) => (
+            <Link key={href} href={href} aria-label={label} aria-current={pathname === href ? "page" : undefined}>
+              <Icon />
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+      </header>
     </>
   );
-};
+}
