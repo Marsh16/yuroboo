@@ -1,14 +1,14 @@
 :root {
-  --page: #f5ebd0;
-  --page-glow: rgb(246, 178, 133);
-  --hero: linear-gradient(30deg, #f5e0b8 50%, #d48a6e 100%);
-  --circle: #8a6a52;
+  --page: #f5efde;
+  --page-glow: rgb(244, 200, 170);
+  --hero: linear-gradient(30deg, #f4e6cb 50%, #d9a490 100%);
+  --circle: #8a705e;
   --text: #624633;
-  --nav: #a67452;
-  --nav-active: #c28860;
-  --button: #a57f66;
-  --button-hover: #997059;
-  --button-active: #80624d;
+  --nav: #9f7860;
+  --nav-active: #b58a70;
+  --button: #9f8270;
+  --button-hover: #937565;
+  --button-active: #7c6555;
   --fade: rgb(253, 248, 218);
 }
 
@@ -42,7 +42,7 @@ body::after {
 }
 
 body::before {
-  opacity: 0.4;
+  opacity: 0.3;
   background:
     radial-gradient(100% 100% at 50% 0%, transparent 0%, var(--fade) 100%),
     radial-gradient(90% 80% at 10% 20%, rgb(252, 238, 167) 0%, transparent 100%),
